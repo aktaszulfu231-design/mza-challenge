@@ -27,6 +27,9 @@ jobs:
         run: |
           sed -i '/^dependencies/i }' project/app/build.gradle
 
+      - name: Set minimum Android version for AdMob
+        run: sed -i -E 's/minSdk(Version)?[[:space:]]+23/minSdk 24/g' project/app/build.gradle
+
       - name: Build APK
         working-directory: project
         run: gradle assembleDebug -Pandroid.useAndroidX=true
