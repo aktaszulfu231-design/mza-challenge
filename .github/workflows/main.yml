@@ -23,6 +23,10 @@ jobs:
       - name: Extract project
         run: unzip -o mZa-Challenge-V5-AdMob-kaynak.zip -d project
 
+      - name: Fix missing Android block closing brace
+        run: |
+          sed -i '/^dependencies/i }' project/app/build.gradle
+
       - name: Build APK
         working-directory: project
         run: gradle assembleDebug
