@@ -38,3 +38,13 @@ jobs:
         with:
           name: mZa-Challenge-APK
           path: project/app/build/outputs/apk/debug/*.apk
+
+      - name: Build release bundle
+        working-directory: project
+        run: gradle bundleRelease -Pandroid.useAndroidX=true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mZa-Challenge-AAB-unsigned
+          path: project/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
